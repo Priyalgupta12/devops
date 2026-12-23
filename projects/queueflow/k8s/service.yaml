@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: queueflow
+spec:
+  selector:
+    app: queueflow
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+  type: ClusterIP

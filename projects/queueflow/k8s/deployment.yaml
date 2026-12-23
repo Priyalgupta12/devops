@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queueflow
+  labels:
+    app: queueflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: queueflow
+  template:
+    metadata:
+      labels:
+        app: queueflow
+    spec:
+      containers:
+        - name: queueflow
+          image: queueflow:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: HOST
+              value: 0.0.0.0
+            - name: DB_PATH
+              value: /data/queueflow.sqlite3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          volumeMounts:
+            - name: queue-data
+              mountPath: /data
+      volumes:
+        - name: queue-data
+          emptyDir: {}

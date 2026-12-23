@@ -1,0 +1,16 @@
+services:
+  queueflow:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    volumes:
+      - queueflow-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/readyz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  queueflow-data:

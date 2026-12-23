@@ -1,0 +1,27 @@
+name: QueueFlow CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/queueflow/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "projects/queueflow/**"
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/queueflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: make test
+      - name: Build container image
+        run: docker build -t queueflow:ci .

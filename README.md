@@ -37,6 +37,7 @@ Each project should include its goal, setup instructions, how to verify it works
 
 | Project | What you'll practice |
 | --- | --- |
+| [QueueFlow](projects/queueflow/README.md) | Build and operate a tiny persistent job queue with a tested API, Docker Compose, Kubernetes probes, and GitHub Actions |
 | Automated application checks | Run tests and linting on every pull request with GitHub Actions |
 | Containerized service | Build a small app image and run it locally with Docker Compose |
 | Infrastructure starter | Provision a clearly documented, minimal environment with Terraform |
@@ -62,6 +63,7 @@ As labs are added, keep each one self-contained and easy to follow. For example:
 ├── automation/        # Bash and Python utilities
 ├── ci-cd/             # Pipeline examples
 ├── containers/        # Docker and Compose labs
+├── projects/          # End-to-end, runnable DevOps projects
 ├── infrastructure/    # Terraform examples
 ├── kubernetes/        # Deployment and orchestration labs
 └── observability/     # Metrics, dashboards, and alerting
