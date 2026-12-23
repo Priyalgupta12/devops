@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "projects/queueflow/**"
+      - ".github/workflows/queueflow-ci.yml"
   pull_request:
     branches: [main]
     paths:
       - "projects/queueflow/**"
+      - ".github/workflows/queueflow-ci.yml"
 
 jobs:
   test-and-build:
